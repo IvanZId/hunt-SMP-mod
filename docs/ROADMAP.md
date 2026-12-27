@@ -23,12 +23,16 @@ verified in a development client or dedicated server.
 ## Phase 3 — Ability framework
 - [x] Server-side right-click activation entry point
 - [x] Per-player, per-ability cooldown check
-- [x] First working ability: Sculk Sword — Blind Zone
-- [ ] Persist cooldown expiry through full server restart
-- [ ] Add Shift + right-click dispatch for Sound Resonance
+- [x] Sculk Sword — Blind Zone
+- [x] Shift + right-click dispatch for Sound Resonance
+- [x] Track actual PvP health loss while carrying the Sculk Sword
+- [x] Cap resonance energy at 150 and configure gain per health point
+- [x] Sound Resonance damage formula and radial sonic attack
+- [ ] Persist cooldown and energy through a full server restart
 - [ ] Add offhand weapon activation tracking
-- [ ] Validate line of sight and target rules for targeted abilities
-- [ ] Implement remaining abilities individually
+- [ ] Implement Sculk Sword — Call of the Abyss
+- [ ] Implement all Amethyst Dagger abilities
+- [ ] Multiplayer test: damage attribution, shield, absorption, armor and cooldown
 
 ## Phase 4 — TNT minecarts
 - [ ] Stack up to the configured maximum of 3

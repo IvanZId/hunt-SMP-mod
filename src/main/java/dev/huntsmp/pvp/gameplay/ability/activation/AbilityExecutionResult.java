@@ -7,5 +7,6 @@ public enum AbilityExecutionResult {
     SUCCESS,
     ON_COOLDOWN,
     NO_VALID_TARGETS,
+    NO_ENERGY,
     INVALID_STATE
 }
