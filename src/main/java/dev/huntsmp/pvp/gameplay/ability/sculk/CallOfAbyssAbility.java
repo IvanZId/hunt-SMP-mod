@@ -9,9 +9,10 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -24,9 +25,10 @@ import java.util.UUID;
 public final class CallOfAbyssAbility {
     private static final double RANGE = 16.0;
     private static final double PROJECTILE_SPEED = 1.65;
-    private static final double PULL_STRENGTH = 2.65;
+    private static final double PULL_SPEED = 0.58;
     private static final long COOLDOWN_MILLIS = 45_000L;
     private static final List<AbyssProjectile> PROJECTILES = new ArrayList<>();
+    private static final List<ActivePull> ACTIVE_PULLS = new ArrayList<>();
     private static boolean initialized;
 
     private CallOfAbyssAbility() {
@@ -67,8 +69,8 @@ public final class CallOfAbyssAbility {
         caster.level().playSound(
                 null,
                 caster.blockPosition(),
-                net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE,
-                net.minecraft.sounds.SoundSource.PLAYERS,
+                SoundEvents.WARDEN_SONIC_CHARGE,
+                SoundSource.PLAYERS,
                 0.8F,
                 0.75F
         );
@@ -76,6 +78,11 @@ public final class CallOfAbyssAbility {
     }
 
     private static void tick(MinecraftServer server) {
+        tickProjectiles(server);
+        tickPulls(server);
+    }
+
+    private static void tickProjectiles(MinecraftServer server) {
         Iterator<AbyssProjectile> iterator = PROJECTILES.iterator();
         while (iterator.hasNext()) {
             AbyssProjectile projectile = iterator.next();
@@ -122,7 +129,7 @@ public final class CallOfAbyssAbility {
             }
 
             if (hitPlayer != null) {
-                pullToCaster(caster, hitPlayer);
+                startPull(caster, hitPlayer);
                 burst(projectile.level, segmentEnd);
                 iterator.remove();
                 continue;
@@ -137,27 +144,70 @@ public final class CallOfAbyssAbility {
         }
     }
 
-    private static void pullToCaster(ServerPlayer caster, Player target) {
-        Vec3 towardOwner = caster.position().subtract(target.position());
-        if (towardOwner.lengthSqr() < 1.0E-6) {
-            towardOwner = new Vec3(0.0, 0.0, 1.0);
+    private static void startPull(ServerPlayer caster, Player target) {
+        Vec3 line = caster.position().subtract(target.position());
+        double distance = line.length();
+        if (distance < 1.2) {
+            return;
         }
-        Vec3 impulse = towardOwner.normalize().scale(PULL_STRENGTH).add(0.0, 0.45, 0.0);
-        target.setDeltaMovement(target.getDeltaMovement().scale(0.15).add(impulse));
+
+        Vec3 direction = line.scale(1.0 / distance);
+        int durationTicks = Math.min(100, (int) Math.ceil(distance / PULL_SPEED) + 8);
+        ACTIVE_PULLS.add(new ActivePull(
+                caster.getUUID(),
+                target.getUUID(),
+                (ServerLevel) target.level(),
+                direction,
+                durationTicks,
+                target.isNoGravity()
+        ));
+
+        target.setNoGravity(true);
+        target.setDeltaMovement(direction.scale(PULL_SPEED));
+        target.fallDistance = 0.0F;
         target.hurtMarked = true;
     }
 
+    private static void tickPulls(MinecraftServer server) {
+        Iterator<ActivePull> iterator = ACTIVE_PULLS.iterator();
+        while (iterator.hasNext()) {
+            ActivePull pull = iterator.next();
+            ServerPlayer caster = server.getPlayerList().getPlayer(pull.ownerId);
+            Player target = pull.level.getPlayerByUUID(pull.targetId);
+
+            if (target == null || !target.isAlive() || target.isSpectator()
+                    || target.level() != pull.level || caster == null || !caster.isAlive()
+                    || caster.level() != pull.level || pull.ticksRemaining-- <= 0
+                    || target.distanceTo(caster) <= 1.35
+                    || target.horizontalCollision || target.verticalCollision) {
+                if (target != null) {
+                    target.setNoGravity(pull.wasNoGravity);
+                    target.setDeltaMovement(target.getDeltaMovement().scale(0.2));
+                    target.fallDistance = 0.0F;
+                    target.hurtMarked = true;
+                }
+                iterator.remove();
+                continue;
+            }
+
+            // Keep a constant direction and speed: the target travels along one straight line.
+            target.setNoGravity(true);
+            target.setDeltaMovement(pull.direction.scale(PULL_SPEED));
+            target.fallDistance = 0.0F;
+            target.hurtMarked = true;
+            pull.level.sendParticles(
+                    ParticleTypes.SCULK_SOUL,
+                    target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(),
+                    1, 0.12, 0.18, 0.12, 0.005
+            );
+        }
+    }
+
     private static void burst(ServerLevel level, Vec3 position) {
-        level.sendParticles(
-                ParticleTypes.SONIC_BOOM,
-                position.x, position.y, position.z,
-                1, 0.0, 0.0, 0.0, 0.0
-        );
-        level.sendParticles(
-                ParticleTypes.SCULK_SOUL,
-                position.x, position.y, position.z,
-                12, 0.18, 0.18, 0.18, 0.025
-        );
+        level.sendParticles(ParticleTypes.SONIC_BOOM,
+                position.x, position.y, position.z, 1, 0.0, 0.0, 0.0, 0.0);
+        level.sendParticles(ParticleTypes.SCULK_SOUL,
+                position.x, position.y, position.z, 12, 0.18, 0.18, 0.18, 0.025);
     }
 
     private static final class AbyssProjectile {
@@ -172,6 +222,25 @@ public final class CallOfAbyssAbility {
             this.level = level;
             this.position = position;
             this.direction = direction;
+        }
+    }
+
+    private static final class ActivePull {
+        private final UUID ownerId;
+        private final UUID targetId;
+        private final ServerLevel level;
+        private final Vec3 direction;
+        private final boolean wasNoGravity;
+        private int ticksRemaining;
+
+        private ActivePull(UUID ownerId, UUID targetId, ServerLevel level, Vec3 direction,
+                           int ticksRemaining, boolean wasNoGravity) {
+            this.ownerId = ownerId;
+            this.targetId = targetId;
+            this.level = level;
+            this.direction = direction;
+            this.ticksRemaining = ticksRemaining;
+            this.wasNoGravity = wasNoGravity;
         }
     }
 }
