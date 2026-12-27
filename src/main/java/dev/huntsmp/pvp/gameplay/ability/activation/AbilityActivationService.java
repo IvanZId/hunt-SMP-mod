@@ -44,7 +44,7 @@ public final class AbilityActivationService {
 
             // SUCCESS on the client sends the regular item-use request to the
             // server. The server callback below performs the actual ability.
-            if (level.isClientSide) {
+            if (level.isClientSide()) {
                 return InteractionResult.SUCCESS;
             }
 
