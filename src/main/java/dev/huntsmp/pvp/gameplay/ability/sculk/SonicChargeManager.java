@@ -17,10 +17,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Server-authoritative charge timer. The client only receives visual state;
- * the actual firing time and direction are decided by the server.
- */
+/** Server-authoritative charge timer. */
 public final class SonicChargeManager {
     private static final Map<UUID, ChargingState> CHARGING_PLAYERS = new HashMap<>();
     private static CooldownManager cooldowns;
@@ -31,7 +28,6 @@ public final class SonicChargeManager {
     public static void initialize(CooldownManager cooldownManager) {
         cooldowns = cooldownManager;
         ServerTickEvents.END_SERVER_TICK.register(SonicChargeManager::tick);
-
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             for (ChargingState state : CHARGING_PLAYERS.values()) {
                 sendStoppedIfConnected(state.player);
@@ -55,27 +51,19 @@ public final class SonicChargeManager {
         if (cooldowns.remainingMillis(playerId, AbilityId.SCULK_RESONANCE, now) > 0L) {
             return AbilityExecutionResult.ON_COOLDOWN;
         }
-
         if (ResonanceEnergyManager.get(playerId) <= 0.0) {
             return AbilityExecutionResult.NO_ENERGY;
         }
 
         var config = ConfigManager.get();
         int durationTicks = Math.max(1, config.sculkResonanceChargeDurationTicks);
-
         CHARGING_PLAYERS.put(playerId, new ChargingState(player, durationTicks));
-        SonicChargeNetworking.sendCharging(
-                player,
-                durationTicks,
-                (float) config.sculkResonanceZoomFactor
-        );
-
+        SonicChargeNetworking.sendCharging(player, durationTicks, (float) config.sculkResonanceZoomFactor);
         return AbilityExecutionResult.CHARGING;
     }
 
     private static void tick(MinecraftServer server) {
         Iterator<Map.Entry<UUID, ChargingState>> iterator = CHARGING_PLAYERS.entrySet().iterator();
-
         while (iterator.hasNext()) {
             Map.Entry<UUID, ChargingState> entry = iterator.next();
             UUID playerId = entry.getKey();
@@ -98,16 +86,13 @@ public final class SonicChargeManager {
 
             iterator.remove();
             SonicChargeNetworking.sendStopped(player);
-
             boolean hit = SoundResonanceAbility.fire(player, cooldowns);
-            player.displayClientMessage(
-                    Component.translatable(
-                            hit
-                                    ? "message.hunt_smp_pvp.ability.sound_resonance.hit"
-                                    : "message.hunt_smp_pvp.ability.sound_resonance.missed"
-                    ),
-                    true
-            );
+            if (!hit) {
+                player.displayClientMessage(
+                        Component.translatable("message.hunt_smp_pvp.ability.sound_resonance.missed"),
+                        true
+                );
+            }
         }
     }
 
