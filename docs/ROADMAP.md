@@ -21,10 +21,14 @@ verified in a development client or dedicated server.
 - [ ] Check model appearance in GUI, first person and third person
 
 ## Phase 3 — Ability framework
-- [ ] Server-side activation pipeline
-- [ ] Persist cooldown expiry by player UUID
-- [ ] Validate range, line of sight, target and weapon ownership
-- [ ] Add each ability separately and test its cooldown
+- [x] Server-side right-click activation entry point
+- [x] Per-player, per-ability cooldown check
+- [x] First working ability: Sculk Sword — Blind Zone
+- [ ] Persist cooldown expiry through full server restart
+- [ ] Add Shift + right-click dispatch for Sound Resonance
+- [ ] Add offhand weapon activation tracking
+- [ ] Validate line of sight and target rules for targeted abilities
+- [ ] Implement remaining abilities individually
 
 ## Phase 4 — TNT minecarts
 - [ ] Stack up to the configured maximum of 3
@@ -35,8 +39,9 @@ verified in a development client or dedicated server.
 ## Phase 5 — Client presentation
 - [ ] Compact readable cooldown HUD
 - [x] Initial ability descriptions in item tooltips
+- [ ] Dedicated pixel-art weapon textures
+- [ ] More detailed 3D model geometry
 - [ ] Vanilla-style particles and sounds
-- [ ] Polish weapon textures and model details
 
 ## Phase 6 — Release hardening
 - [ ] Dedicated-server test

@@ -17,13 +17,14 @@ dev.huntsmp.pvp/
 │   └── weapon/                     # weapon IDs, item definitions, registration
 ├── gameplay/
 │   ├── ability/
+│   │   ├── activation/             # input routing and activation outcomes
 │   │   ├── cooldown/               # per-player, per-ability cooldown state
 │   │   ├── sculk/                  # Sculk Sword abilities
 │   │   └── amethyst/               # Amethyst Dagger abilities
 │   ├── combat/                     # damage, armor, status effects, target rules
 │   ├── health/                     # inventory-derived max-health passive
 │   └── minecart/                   # TNT minecart stacking and explosion rules
-├── network/                        # client requests and server responses
+├── network/                        # future client/server UI packets
 ├── client/
 │   ├── hud/                        # compact cooldown HUD
 │   ├── model/                      # client model/render registration
@@ -38,9 +39,9 @@ src/main/resources/
 ├── fabric.mod.json
 └── assets/hunt_smp_pvp/
     ├── lang/
+    ├── items/
     ├── models/item/
     ├── textures/item/
-    ├── textures/entity/
     ├── particles/
     └── sounds/
 ```
@@ -66,16 +67,17 @@ Each weapon has a stable `WeaponType`. Each ability has a stable `AbilityId`.
 Ability implementations are separate classes grouped by weapon. This allows
 adding a third weapon without rewriting the existing weapons.
 
-### Cooldowns and anti-abuse
+### Activation and cooldowns
 
-Cooldowns are keyed by player UUID and ability ID. Different abilities have
-independent cooldowns. Do not clear cooldown state when a player disconnects.
-The eventual persistence adapter should save expiry timestamps in world/player
-persistent data if cooldowns must survive a complete server restart.
+Input routing belongs to `AbilityActivationService`. It detects the equipped
+weapon and input combination, then delegates to one ability implementation.
+Individual abilities do not register global input listeners.
 
-Every activation must be validated on the server: player state, ownership or
-held-item requirements, cooldown, valid target, range, line of sight and
-team/friendly-fire policy. Client packets are requests, never trusted commands.
+The server validates the player, weapon, target and cooldown before applying
+gameplay effects. Client interaction events only request activation. A cooldown
+is keyed by player UUID and ability ID; different abilities have independent
+cooldowns. Current in-memory cooldowns survive reconnects while the same server
+process runs, but do not yet persist through a full server restart.
 
 ### Passive health
 
@@ -85,9 +87,8 @@ same weapon. Current balance:
 - two weapon types: +8 health points (+4 hearts)
 - three or more weapon types: +10 health points (+5 hearts)
 
-The future Minecraft attribute adapter must use one stable modifier identity,
-reconcile the current modifier instead of stacking it, and react to inventory
-changes, respawn and dimension/player lifecycle events.
+The health service uses one stable transient attribute modifier and reconciles
+it instead of stacking duplicate modifiers.
 
 ### TNT minecarts
 
@@ -98,10 +99,9 @@ explosion path. Other vanilla detonation paths must remain unchanged.
 ## Incremental implementation order
 
 1. Register custom items and verify they appear in-game.
-2. Add the inventory-derived health attribute adapter.
-3. Add cooldown service integration and activation validation.
-4. Implement abilities individually, with server-side tests where practical.
-5. Add TNT minecart stacking and the special arrow-triggered explosion path.
-6. Add client HUD, tooltips, custom models, textures, sounds and particles.
+2. Add inventory-derived max-health behavior.
+3. Add activation routing and implement abilities one at a time.
+4. Add TNT minecart stacking and the special arrow-triggered explosion path.
+5. Add client HUD, tooltips, custom models, textures, sounds and particles.
 
 Each feature should be committed independently and keep the build green.
