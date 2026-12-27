@@ -7,12 +7,12 @@ A Fabric mod for Minecraft Java 1.21.11.
 The mod version is maintained in `gradle.properties` as `mod_version`.
 Every build produces a versioned JAR, for example:
 
-`hunt-smp-pvp-mod-0.3.3.jar`
+`hunt-smp-pvp-mod-0.3.4.jar`
 
 GitHub Actions names downloadable artifacts with both mod and Minecraft
 versions, for example:
 
-`hunt-smp-pvp-mod-0.3.3-mc1.21.11`
+`hunt-smp-pvp-mod-0.3.4-mc1.21.11`
 
 Use the highest mod version when choosing between test builds.
 
@@ -26,16 +26,16 @@ Use the highest mod version when choosing between test builds.
 ## Current implementation
 
 - Fabric project, modular package layout and JSON configuration.
-- Sculk Sword and Amethyst Dagger registered in the Combat creative tab.
+- Sculk Sword (netherite sword damage, attack speed, durability and standard sword combat animation) and Amethyst Dagger registered in the Combat creative tab.
 - Russian and English item names and tooltips.
 - Initial custom cuboid item models using vanilla block textures (temporary).
 - Server-side passive maximum-health modifier based on unique weapon types:
   - one weapon type: +2 hearts
   - two weapon types: +4 hearts
   - three or more weapon types: +5 hearts
-- Sculk Sword — Blind Zone: main-hand right-click; other players in 20 blocks
-  receive Glowing and Darkness for 10 seconds; 50-second cooldown. Plays a
-  Warden sonic-boom sound when activated successfully.
+- Sculk Sword — Blind Zone: press Q while holding the sword in the main hand;
+  other players in 20 blocks receive Glowing and Darkness for 10 seconds;
+  50-second cooldown. Plays a Warden sonic-boom sound when activated.
 - Sculk Sword — Sound Resonance: Shift + main-hand right-click starts a charge.
   - Default charge time: 1.5 seconds. The client smoothly zooms in and plays
     the Warden sonic charge sound while the server counts down.
@@ -49,12 +49,11 @@ Use the highest mod version when choosing between test builds.
     health loss from another player: 5 energy per 1.0 health point, up to 150.
   - Damage formula: `2 + energy / 25` health points (2 health points = 1 heart).
     At 150 energy the shot deals 8 health points (4 hearts) before target armor.
-- Sculk Sword — Call of the Abyss: press Q while holding the sword in the
-  main hand to launch a visible sculk projectile in the look direction. The
-  projectile travels up to 16 blocks, stops at solid blocks, and pulls the
-  first player it touches strongly toward the caster. It can be fired even
-  when no players are nearby; cooldown 45 seconds. Q does not drop the sword
-  in-world, while dropping it through the inventory screen remains possible.
+- Sculk Sword — Call of the Abyss: main-hand right-click launches a visible
+  sculk projectile in the look direction. The projectile travels up to 16
+  blocks, stops at solid blocks, and pulls the first player it touches along
+  a straight line toward the caster; cooldown 45 seconds. It can be fired
+  without nearby targets.
 
 ## Configuration
 
