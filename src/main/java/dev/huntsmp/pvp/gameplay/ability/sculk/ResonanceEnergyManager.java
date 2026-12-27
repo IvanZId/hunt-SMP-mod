@@ -21,7 +21,10 @@ public final class ResonanceEnergyManager {
     }
 
     public static double add(UUID playerId, double amount, double maximum) {
-        if (playerId == null || !Double.isFinite(amount) || amount <= 0.0) {
+        if (playerId == null) {
+            return 0.0;
+        }
+        if (!Double.isFinite(amount) || amount <= 0.0) {
             return get(playerId);
         }
 
