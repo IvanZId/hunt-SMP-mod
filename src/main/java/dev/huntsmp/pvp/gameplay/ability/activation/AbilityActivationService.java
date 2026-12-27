@@ -9,13 +9,12 @@ import dev.huntsmp.pvp.network.SonicChargeNetworking;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 
-/**
- * Central entry point for weapon right-click abilities.
- * All gameplay decisions and effects are applied on the logical server.
- */
+/** Central entry point for weapon right-click abilities. */
 public final class AbilityActivationService {
     private static final CooldownManager COOLDOWNS = new CooldownManager();
 
@@ -23,28 +22,22 @@ public final class AbilityActivationService {
     }
 
     public static void initialize() {
-        SonicChargeNetworking.initialize();
+        SonicChargeNetworking.initialize(COOLDOWNS);
         SonicChargeManager.initialize(COOLDOWNS);
 
         UseItemCallback.EVENT.register((player, level, hand) -> {
             if (hand != InteractionHand.MAIN_HAND) {
                 return InteractionResult.PASS;
             }
-
             if (!player.getItemInHand(hand).is(ModItems.SCULK_SWORD)) {
                 return InteractionResult.PASS;
             }
-
             if (player.isSpectator()) {
                 return InteractionResult.FAIL;
             }
-
-            // The client confirms the input; all authoritative checks and effects
-            // are repeated and executed on the server.
             if (level.isClientSide()) {
                 return InteractionResult.SUCCESS;
             }
-
             if (!(player instanceof ServerPlayer serverPlayer)) {
                 return InteractionResult.FAIL;
             }
@@ -63,17 +56,26 @@ public final class AbilityActivationService {
 
     private static void sendBlindZoneFeedback(ServerPlayer player, AbilityExecutionResult result) {
         switch (result) {
-            case SUCCESS -> player.displayClientMessage(
-                    Component.translatable("message.hunt_smp_pvp.ability.blind_zone.success"),
-                    true
-            );
+            case SUCCESS -> {
+                player.level().playSound(
+                        null,
+                        player.blockPosition(),
+                        SoundEvents.WARDEN_SONIC_BOOM,
+                        SoundSource.PLAYERS,
+                        0.9F,
+                        0.8F
+                );
+                player.displayClientMessage(
+                        Component.translatable("message.hunt_smp_pvp.ability.blind_zone.success"),
+                        true
+                );
+            }
             case ON_COOLDOWN -> sendCooldown(player, AbilityId.SCULK_BLIND_ZONE);
             case NO_VALID_TARGETS -> player.displayClientMessage(
                     Component.translatable("message.hunt_smp_pvp.ability.blind_zone.no_targets"),
                     true
             );
-            case NO_ENERGY, CHARGING -> sendInvalidState(player);
-            case INVALID_STATE -> sendInvalidState(player);
+            case NO_ENERGY, CHARGING, INVALID_STATE -> sendInvalidState(player);
         }
     }
 
