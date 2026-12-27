@@ -1,0 +1,12 @@
+{
+  "item.hunt_smp_pvp.sculk_sword": "Sculk Sword",
+  "item.hunt_smp_pvp.amethyst_dagger": "Amethyst Dagger",
+  "tooltip.hunt_smp_pvp.weapon.scull_sword": "A blade infused with the energy of sculk.",
+  "tooltip.hunt_smp_pvp.weapon.amethyst_dagger": "A dagger forged from amethyst crystals.",
+  "tooltip.hunt_smp_pvp.ability.blind_zone": "Right-click — Blind Zone (50s cooldown)",
+  "tooltip.hunt_smp_pvp.ability.sound_resonance": "Shift + Right-click — Sound Resonance (10s cooldown)",
+  "tooltip.hunt_smp_pvp.ability.call_of_abyss": "Off-hand — Call of the Abyss (45s cooldown)",
+  "tooltip.hunt_smp_pvp.ability.corrosion": "Right-click — Corrosion (120s cooldown)",
+  "tooltip.hunt_smp_pvp.ability.amethyst_hail": "Shift + Right-click — Amethyst Hail (80s cooldown)",
+  "tooltip.hunt_smp_pvp.ability.crystal_rift": "Off-hand — Crystal Rift (90s cooldown)"
+}
