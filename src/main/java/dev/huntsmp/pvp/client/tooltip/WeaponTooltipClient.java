@@ -14,7 +14,7 @@ public final class WeaponTooltipClient implements ClientModInitializer {
     public void onInitializeClient() {
         ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
             if (stack.getItem() == ModItems.SCULK_SWORD) {
-                lines.add(Component.translatable("tooltip.hunt_smp_pvp.weapon.scull_sword")
+                lines.add(Component.translatable("tooltip.hunt_smp_pvp.weapon.sculk_sword")
                         .withStyle(ChatFormatting.GRAY));
                 lines.add(Component.translatable("tooltip.hunt_smp_pvp.ability.blind_zone")
                         .withStyle(ChatFormatting.AQUA));
