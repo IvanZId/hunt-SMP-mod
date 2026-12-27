@@ -5,7 +5,7 @@
   "tooltip.hunt_smp_pvp.weapon.amethyst_dagger": "Кинжал, выкованный из аметистовых кристаллов.",
   "tooltip.hunt_smp_pvp.ability.blind_zone": "ПКМ — Слепая зона (перезарядка 50 сек.)",
   "tooltip.hunt_smp_pvp.ability.sound_resonance": "Shift + ПКМ — Звуковой резонанс (зарядка 1,5 сек.; перезарядка 10 сек.)",
-  "tooltip.hunt_smp_pvp.ability.call_of_abyss": "Q — Зов бездны (притягивает игрока по направлению взгляда; 45 сек.)",
+  "tooltip.hunt_smp_pvp.ability.call_of_abyss": "Q — Зов бездны (снаряд притягивает попавшего игрока; 45 сек.)",
   "tooltip.hunt_smp_pvp.ability.corrosion": "Скоро: ПКМ — Коррозия",
   "tooltip.hunt_smp_pvp.ability.amethyst_hail": "Скоро: Shift + ПКМ — Аметистовый град",
   "tooltip.hunt_smp_pvp.ability.crystal_rift": "Скоро: Вторая рука — Кристальный разлом",
@@ -16,7 +16,6 @@
   "message.hunt_smp_pvp.ability.sound_resonance.energy": "Звуковая энергия: %s/%s",
   "message.hunt_smp_pvp.ability.sound_resonance.no_energy": "Недостаточно звуковой энергии",
   "message.hunt_smp_pvp.ability.sound_resonance.no_targets": "Нет подходящих целей в радиусе действия",
-  "message.hunt_smp_pvp.ability.call_of_abyss.no_target": "Нет игрока перед вами в радиусе 16 блоков",
   "message.hunt_smp_pvp.ability.cooldown": "Перезарядка: %s сек.",
   "message.hunt_smp_pvp.ability.invalid_state": "Нельзя активировать способность сейчас"
 }

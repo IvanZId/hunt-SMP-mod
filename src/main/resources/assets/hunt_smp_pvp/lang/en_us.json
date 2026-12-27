@@ -5,7 +5,7 @@
   "tooltip.hunt_smp_pvp.weapon.amethyst_dagger": "A dagger forged from amethyst crystals.",
   "tooltip.hunt_smp_pvp.ability.blind_zone": "Right-click — Blind Zone (50s cooldown)",
   "tooltip.hunt_smp_pvp.ability.sound_resonance": "Shift + Right-click — Sound Resonance (1.5s charge; 10s cooldown)",
-  "tooltip.hunt_smp_pvp.ability.call_of_abyss": "Q — Call of the Abyss (pulls the player you are aiming at; 45s cooldown)",
+  "tooltip.hunt_smp_pvp.ability.call_of_abyss": "Q — Call of the Abyss (projectile pulls hit players; 45s cooldown)",
   "tooltip.hunt_smp_pvp.ability.corrosion": "Coming soon: Right-click — Corrosion",
   "tooltip.hunt_smp_pvp.ability.amethyst_hail": "Coming soon: Shift + Right-click — Amethyst Hail",
   "tooltip.hunt_smp_pvp.ability.crystal_rift": "Coming soon: Off-hand — Crystal Rift",
@@ -16,7 +16,6 @@
   "message.hunt_smp_pvp.ability.sound_resonance.energy": "Sonic energy: %s/%s",
   "message.hunt_smp_pvp.ability.sound_resonance.no_energy": "Not enough sonic energy",
   "message.hunt_smp_pvp.ability.sound_resonance.no_targets": "No valid targets are within range",
-  "message.hunt_smp_pvp.ability.call_of_abyss.no_target": "No player is in front of you within 16 blocks",
   "message.hunt_smp_pvp.ability.cooldown": "Cooldown: %s seconds",
   "message.hunt_smp_pvp.ability.invalid_state": "You cannot use this ability right now"
 }

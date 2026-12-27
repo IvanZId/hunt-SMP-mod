@@ -7,12 +7,12 @@ A Fabric mod for Minecraft Java 1.21.11.
 The mod version is maintained in `gradle.properties` as `mod_version`.
 Every build produces a versioned JAR, for example:
 
-`hunt-smp-pvp-mod-0.3.2.jar`
+`hunt-smp-pvp-mod-0.3.3.jar`
 
 GitHub Actions names downloadable artifacts with both mod and Minecraft
 versions, for example:
 
-`hunt-smp-pvp-mod-0.3.2-mc1.21.11`
+`hunt-smp-pvp-mod-0.3.3-mc1.21.11`
 
 Use the highest mod version when choosing between test builds.
 
@@ -50,10 +50,11 @@ Use the highest mod version when choosing between test builds.
   - Damage formula: `2 + energy / 25` health points (2 health points = 1 heart).
     At 150 energy the shot deals 8 health points (4 hearts) before target armor.
 - Sculk Sword — Call of the Abyss: press Q while holding the sword in the
-  main hand to pull the player under the crosshair toward the caster. The
-  server validates the target within 16 blocks and line of sight; cooldown 45
-  seconds. Q does not drop the sword while it is held in the main hand.
-  Dropping the sword through the inventory screen remains possible.
+  main hand to launch a visible sculk projectile in the look direction. The
+  projectile travels up to 16 blocks, stops at solid blocks, and pulls the
+  first player it touches strongly toward the caster. It can be fired even
+  when no players are nearby; cooldown 45 seconds. Q does not drop the sword
+  in-world, while dropping it through the inventory screen remains possible.
 
 ## Configuration
 
