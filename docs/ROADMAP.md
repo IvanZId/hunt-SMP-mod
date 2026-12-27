@@ -24,17 +24,20 @@ verified in a development client or dedicated server.
 - [x] Server-side right-click activation entry point
 - [x] Per-player, per-ability cooldown check
 - [x] Sculk Sword — Blind Zone
+- [x] Blind Zone activation sound
 - [x] Shift + right-click dispatch for Sound Resonance
+- [x] Hide the successful-hit notification for Sound Resonance
 - [x] Track actual PvP health loss while carrying the Sculk Sword
 - [x] Cap resonance energy at 150 and configure gain per health point
 - [x] Sound Resonance damage formula and directional sonic shot
 - [x] Timed charge, charge sound and smooth client-side camera zoom
 - [x] Server-side aim direction, first-hit targeting and block collision
+- [x] Sculk Sword — Call of the Abyss, Q activation, 16-block targeting and 45-second cooldown
+- [x] Prevent Q from dropping the Sculk Sword while it is held in the main hand
+- [ ] Multiplayer test: target selection, line of sight, pull strength and cooldown
 - [ ] Persist cooldown and energy through a full server restart
 - [ ] Add offhand weapon activation tracking
-- [ ] Implement Sculk Sword — Call of the Abyss
 - [ ] Implement all Amethyst Dagger abilities
-- [ ] Multiplayer test: damage attribution, shield, absorption, armor and cooldown
 
 ## Phase 4 — TNT minecarts
 - [ ] Stack up to the configured maximum of 3
