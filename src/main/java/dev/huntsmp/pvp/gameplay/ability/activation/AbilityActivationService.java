@@ -5,6 +5,7 @@ import dev.huntsmp.pvp.gameplay.ability.AbilityId;
 import dev.huntsmp.pvp.gameplay.ability.cooldown.CooldownManager;
 import dev.huntsmp.pvp.gameplay.ability.sculk.BlindZoneAbility;
 import dev.huntsmp.pvp.gameplay.ability.sculk.CallOfAbyssAbility;
+import dev.huntsmp.pvp.gameplay.ability.sculk.EchoLocationAbility;
 import dev.huntsmp.pvp.gameplay.ability.sculk.SonicChargeManager;
 import dev.huntsmp.pvp.network.SonicChargeNetworking;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -25,6 +26,7 @@ public final class AbilityActivationService {
     public static void initialize() {
         SonicChargeNetworking.initialize(COOLDOWNS);
         CallOfAbyssAbility.initialize();
+        EchoLocationAbility.initialize();
         SonicChargeManager.initialize(COOLDOWNS);
 
         UseItemCallback.EVENT.register((player, level, hand) -> {
