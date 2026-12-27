@@ -5,6 +5,7 @@ import dev.huntsmp.pvp.gameplay.ability.AbilityId;
 import dev.huntsmp.pvp.gameplay.ability.activation.AbilityExecutionResult;
 import dev.huntsmp.pvp.gameplay.ability.cooldown.CooldownManager;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
@@ -31,8 +32,8 @@ public final class BlindZoneAbility {
         int radius = config.sculkBlindZoneRadius;
         double radiusSquared = (double) radius * radius;
 
-        List<ServerPlayer> targets = new ArrayList<>();
-        for (ServerPlayer candidate : caster.serverLevel().players()) {
+        List<Player> targets = new ArrayList<>();
+        for (Player candidate : caster.serverLevel().players()) {
             if (candidate == caster || !candidate.isAlive() || candidate.isSpectator()) {
                 continue;
             }
@@ -55,7 +56,7 @@ public final class BlindZoneAbility {
         }
 
         int durationTicks = Math.max(1, config.sculkBlindZoneDurationSeconds) * 20;
-        for (ServerPlayer target : targets) {
+        for (Player target : targets) {
             target.addEffect(new MobEffectInstance(
                     MobEffects.GLOWING,
                     durationTicks,
