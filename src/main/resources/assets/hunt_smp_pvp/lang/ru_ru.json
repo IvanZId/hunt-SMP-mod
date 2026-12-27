@@ -1,0 +1,12 @@
+{
+  "item.hunt_smp_pvp.sculk_sword": "Скалковый меч",
+  "item.hunt_smp_pvp.amethyst_dagger": "Аметистовый кинжал",
+  "tooltip.hunt_smp_pvp.weapon.sculk_sword": "Клинок, пропитанный энергией скалка.",
+  "tooltip.hunt_smp_pvp.weapon.amethyst_dagger": "Кинжал, выкованный из аметистовых кристаллов.",
+  "tooltip.hunt_smp_pvp.ability.blind_zone": "ПКМ — Слепая зона (перезарядка 50 сек.)",
+  "tooltip.hunt_smp_pvp.ability.sound_resonance": "Shift + ПКМ — Звуковой резонанс (10 сек.)",
+  "tooltip.hunt_smp_pvp.ability.call_of_abyss": "Вторая рука — Зов бездны (45 сек.)",
+  "tooltip.hunt_smp_pvp.ability.corrosion": "ПКМ — Коррозия (перезарядка 120 сек.)",
+  "tooltip.hunt_smp_pvp.ability.amethyst_hail": "Shift + ПКМ — Аметистовый град (80 сек.)",
+  "tooltip.hunt_smp_pvp.ability.crystal_rift": "Вторая рука — Кристальный разлом (90 сек.)"
+}

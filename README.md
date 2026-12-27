@@ -9,11 +9,19 @@ A Fabric mod for Minecraft Java 1.21.11.
 - Java 21
 - Fabric Loom 1.14
 
-## Project status
+## Current implementation
 
-The repository currently contains the build foundation, modular package layout,
-validated JSON configuration, and reusable gameplay rule services. It is not
-yet a playable feature-complete mod.
+- Fabric project and GitHub Actions build.
+- Modular package layout and JSON configuration.
+- Sculk Sword and Amethyst Dagger registered in the Combat creative tab.
+- Russian and English item names and ability tooltips.
+- Initial custom cuboid item models, with vanilla block textures as a temporary art pass.
+- Server-side passive maximum-health modifier based on unique weapon types:
+  - one weapon type: +2 hearts
+  - two weapon types: +4 hearts
+  - three or more weapon types: +5 hearts
+
+The project is still under active development. Ability behavior and TNT minecart mechanics have not yet been implemented.
 
 See:
 - [Architecture](docs/ARCHITECTURE.md)
@@ -26,9 +34,7 @@ Open the project in IntelliJ IDEA using JDK 21, then run the Gradle task
 ## Planned gameplay
 - Sculk Sword: Blind Zone, Sound Resonance, Call of the Abyss.
 - Amethyst Dagger: Corrosion, Amethyst Hail, Crystal Rift.
-- Passive max health: one weapon type = +2 hearts, two = +4 hearts,
-  three or more = +5 hearts.
 - TNT minecart stacking up to three; only arrow-triggered explosions avoid
   block damage.
-- Compact cooldown HUD, ability tooltips and unique 3D weapon models.
+- Compact cooldown HUD, detailed activation feedback and vanilla-style effects.
 - Server-authoritative ability checks and anti-abuse validation.

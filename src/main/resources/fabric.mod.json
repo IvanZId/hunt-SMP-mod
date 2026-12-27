@@ -8,7 +8,8 @@
   "license": "All-Rights-Reserved",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.huntsmp.pvp.HuntSmpPvpMod"]
+    "main": ["dev.huntsmp.pvp.HuntSmpPvpMod"],
+    "client": ["dev.huntsmp.pvp.client.tooltip.WeaponTooltipClient"]
   },
   "depends": {
     "fabricloader": ">=0.18.1",
