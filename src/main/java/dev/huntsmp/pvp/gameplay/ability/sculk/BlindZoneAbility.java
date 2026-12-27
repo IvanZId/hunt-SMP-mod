@@ -43,11 +43,6 @@ public final class BlindZoneAbility {
             }
         }
 
-        // Do not waste the cooldown when there is nobody to affect.
-        if (targets.isEmpty()) {
-            return AbilityExecutionResult.NO_VALID_TARGETS;
-        }
-
         long now = System.currentTimeMillis();
         long cooldownMillis = Math.max(0L, config.sculkBlindZoneCooldownSeconds) * 1000L;
 
