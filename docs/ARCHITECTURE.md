@@ -19,7 +19,7 @@ dev.huntsmp.pvp/
 │   ├── ability/
 │   │   ├── activation/             # input routing and activation outcomes
 │   │   ├── cooldown/               # per-player, per-ability cooldown state
-│   │   ├── sculk/                  # Sculk Sword abilities
+│   │   ├── sculk/                  # Sculk abilities and charge tracking
 │   │   └── amethyst/               # Amethyst Dagger abilities
 │   ├── combat/                     # damage, armor, status effects, target rules
 │   ├── health/                     # inventory-derived max-health passive
@@ -78,6 +78,21 @@ gameplay effects. Client interaction events only request activation. A cooldown
 is keyed by player UUID and ability ID; different abilities have independent
 cooldowns. Current in-memory cooldowns survive reconnects while the same server
 process runs, but do not yet persist through a full server restart.
+
+### Sculk resonance charge
+
+Charge is awarded to the damaged player, not the attacker. The player must carry
+the Sculk Sword in the main inventory or offhand. The tracker snapshots health
+before a player-attributed hit and compares it with health immediately after the
+hit. Only the actual decrease to the health bar counts: armor mitigation,
+shields and absorption that prevent health loss do not grant charge. Charge is
+capped at the configured maximum and is cleared on death or server shutdown.
+
+Sound Resonance uses Shift + main-hand right-click. It consumes all stored
+charge after valid targets and cooldown are checked. The default formula is
+`2 + energy / 25` health points. The default shockwave is a 6-block radial area,
+requires line of sight, excludes the caster, spectators and creative players,
+and respects the server's player-damage/team rules.
 
 ### Passive health
 
