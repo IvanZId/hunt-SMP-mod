@@ -17,6 +17,10 @@ public final class ModConfig {
     public int sculkBlindZoneDurationSeconds = 10;
     public int sculkResonanceCooldownSeconds = 10;
     public int sculkResonanceMaxEnergy = 150;
+    public double sculkResonanceEnergyPerHealthPoint = 5.0;
+    public double sculkResonanceBaseDamage = 2.0;
+    public double sculkResonanceDamagePerEnergy = 0.04;
+    public int sculkResonanceRadius = 6;
     public int sculkCallCooldownSeconds = 45;
     public int sculkCallMaxRange = 16;
 
@@ -47,6 +51,10 @@ public final class ModConfig {
         sculkBlindZoneDurationSeconds = clamp(sculkBlindZoneDurationSeconds, 1, 120);
         sculkResonanceCooldownSeconds = clamp(sculkResonanceCooldownSeconds, 0, 3600);
         sculkResonanceMaxEnergy = clamp(sculkResonanceMaxEnergy, 1, 1000);
+        sculkResonanceEnergyPerHealthPoint = clamp(sculkResonanceEnergyPerHealthPoint, 0.0, 50.0);
+        sculkResonanceBaseDamage = clamp(sculkResonanceBaseDamage, 0.0, 20.0);
+        sculkResonanceDamagePerEnergy = clamp(sculkResonanceDamagePerEnergy, 0.0, 1.0);
+        sculkResonanceRadius = clamp(sculkResonanceRadius, 1, 16);
         sculkCallCooldownSeconds = clamp(sculkCallCooldownSeconds, 0, 3600);
         sculkCallMaxRange = clamp(sculkCallMaxRange, 1, 32);
 
