@@ -62,8 +62,8 @@ public final class EchoLocationAbility {
             }
 
             double radiusSqr = RADIUS * RADIUS;
-            for (Player target : owner.serverLevel().players()) {
-                if (target == owner || !target.isAlive() || target.isSpectator()
+            for (Player target : server.getPlayerList().getPlayers()) {
+                if (target == owner || target.level() != owner.level() || !target.isAlive() || target.isSpectator()
                         || target.distanceToSqr(owner) > radiusSqr) {
                     continue;
                 }
@@ -72,7 +72,7 @@ public final class EchoLocationAbility {
             }
 
             owner.level().playSound(null, owner.blockPosition(),
-                    net.minecraft.sounds.SoundEvents.SCULK_SENSOR_CLICKING,
+                    net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM,
                     net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 1.4F);
             owner.displayClientMessage(
                     net.minecraft.network.chat.Component.translatable(
