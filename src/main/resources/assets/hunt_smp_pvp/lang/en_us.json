@@ -12,7 +12,7 @@
   "tooltip.hunt_smp_pvp.ability.crystal_rift": "Coming soon: Off-hand — Crystal Rift",
   "message.hunt_smp_pvp.ability.blind_zone.success": "Blind Zone activated",
   "message.hunt_smp_pvp.ability.call_of_abyss.success": "Call of the Abyss activated",
-  "message.hunt_smp_pvp.ability.echo_location.success": "Echo Location detected nearby players"
+  "message.hunt_smp_pvp.ability.echo_location.success": "Echo Location detected nearby players",
   "message.hunt_smp_pvp.ability.blind_zone.no_targets": "No players are within range",
   "message.hunt_smp_pvp.ability.sound_resonance.charging": "Charging sonic resonance...",
   "message.hunt_smp_pvp.ability.sound_resonance.missed": "Sonic shot missed",
