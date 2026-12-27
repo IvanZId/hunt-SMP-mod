@@ -22,7 +22,7 @@ import java.util.UUID;
 
 /** Server-authoritative Sculk Sword — Call of the Abyss. */
 public final class CallOfAbyssAbility {
-    private static final double RANGE = 24.0;
+    private static final double RANGE = 16.0;
     private static final double PROJECTILE_SPEED = 1.65;
     private static final double PULL_STRENGTH = 2.65;
     private static final long COOLDOWN_MILLIS = 45_000L;
