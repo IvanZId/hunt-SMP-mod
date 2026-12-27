@@ -7,12 +7,12 @@ A Fabric mod for Minecraft Java 1.21.11.
 The mod version is maintained in `gradle.properties` as `mod_version`.
 Every build produces a versioned JAR, for example:
 
-`hunt-smp-pvp-mod-0.3.1.jar`
+`hunt-smp-pvp-mod-0.3.2.jar`
 
 GitHub Actions names downloadable artifacts with both mod and Minecraft
 versions, for example:
 
-`hunt-smp-pvp-mod-0.3.1-mc1.21.11`
+`hunt-smp-pvp-mod-0.3.2-mc1.21.11`
 
 Use the highest mod version when choosing between test builds.
 
@@ -34,7 +34,8 @@ Use the highest mod version when choosing between test builds.
   - two weapon types: +4 hearts
   - three or more weapon types: +5 hearts
 - Sculk Sword — Blind Zone: main-hand right-click; other players in 20 blocks
-  receive Glowing and Darkness for 10 seconds; 50-second cooldown.
+  receive Glowing and Darkness for 10 seconds; 50-second cooldown. Plays a
+  Warden sonic-boom sound when activated successfully.
 - Sculk Sword — Sound Resonance: Shift + main-hand right-click starts a charge.
   - Default charge time: 1.5 seconds. The client smoothly zooms in and plays
     the Warden sonic charge sound while the server counts down.
@@ -43,10 +44,16 @@ Use the highest mod version when choosing between test builds.
   - Default range: 24 blocks. A miss still consumes the charge and starts the
     10-second cooldown; switching away from the Sculk Sword cancels charging
     without spending energy.
+  - A successful hit does not display a chat/action-bar notification.
   - Charge is gained only while carrying the Sculk Sword and taking actual
     health loss from another player: 5 energy per 1.0 health point, up to 150.
   - Damage formula: `2 + energy / 25` health points (2 health points = 1 heart).
     At 150 energy the shot deals 8 health points (4 hearts) before target armor.
+- Sculk Sword — Call of the Abyss: press Q while holding the sword in the
+  main hand to pull the player under the crosshair toward the caster. The
+  server validates the target within 16 blocks and line of sight; cooldown 45
+  seconds. Q does not drop the sword while it is held in the main hand.
+  Dropping the sword through the inventory screen remains possible.
 
 ## Configuration
 
@@ -67,7 +74,8 @@ Sound Resonance settings:
 The formula is calculated as `base damage + stored energy * damage per energy`.
 The defaults are equivalent to `2 + energy / 25`.
 
-Other listed abilities and TNT minecart mechanics are still under development.
+Amethyst Dagger abilities and TNT minecart mechanics are still under development.
+The new ability input and pull behavior still require in-game multiplayer verification.
 
 See:
 - [Architecture](docs/ARCHITECTURE.md)
