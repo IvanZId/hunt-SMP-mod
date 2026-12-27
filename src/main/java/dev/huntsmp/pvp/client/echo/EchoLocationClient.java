@@ -5,7 +5,6 @@ import dev.huntsmp.pvp.network.EchoLocationChargePayload;
 import dev.huntsmp.pvp.network.EchoLocationRevealPayload;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.Minecraft;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -47,10 +46,8 @@ public final class EchoLocationClient {
                     continue;
                 }
 
-                entity.setGlowingTag(true);
                 int remaining = entry.getValue() - 1;
                 if (remaining <= 0) {
-                    entity.setGlowingTag(false);
                     iterator.remove();
                 } else {
                     entry.setValue(remaining);

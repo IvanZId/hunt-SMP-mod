@@ -12,7 +12,7 @@
   "tooltip.hunt_smp_pvp.ability.crystal_rift": "Скоро: Вторая рука — Кристальный разлом",
   "message.hunt_smp_pvp.ability.blind_zone.success": "Слепая зона активирована",
   "message.hunt_smp_pvp.ability.call_of_abyss.success": "Зов бездны активирован",
-  "message.hunt_smp_pvp.ability.echo_location.success": "Эхо-локация обнаружила игроков"
+  "message.hunt_smp_pvp.ability.echo_location.success": "Эхо-локация обнаружила игроков",
   "message.hunt_smp_pvp.ability.blind_zone.no_targets": "Нет игроков в радиусе действия",
   "message.hunt_smp_pvp.ability.sound_resonance.charging": "Звуковой резонанс заряжается...",
   "message.hunt_smp_pvp.ability.sound_resonance.missed": "Звуковой выстрел не попал в цель",
