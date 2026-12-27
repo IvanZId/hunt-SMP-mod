@@ -3,7 +3,7 @@
   "textures": {
     "crystal": "minecraft:block/amethyst_block",
     "budding": "minecraft:block/budding_amethyst",
-    "handle": "minecraft:block:obsidian"
+    "handle": "minecraft:block/obsidian"
   },
   "elements": [
     {
