@@ -22,6 +22,7 @@ public abstract class DropKeyAbilityMixin {
     private void huntSmpPvp$activateCallOfAbyss(CallbackInfo ci) {
         Minecraft client = (Minecraft) (Object) this;
         if (client.player != null
+                && client.screen == null
                 && client.player.getMainHandItem().is(ModItems.SCULK_SWORD)
                 && client.options.keyDrop.consumeClick()) {
             ClientPlayNetworking.send(new CallOfAbyssPayload());
