@@ -33,7 +33,7 @@ public final class BlindZoneAbility {
         double radiusSquared = (double) radius * radius;
 
         List<Player> targets = new ArrayList<>();
-        for (Player candidate : caster.serverLevel().players()) {
+        for (Player candidate : caster.level().players()) {
             if (candidate == caster || !candidate.isAlive() || candidate.isSpectator()) {
                 continue;
             }
