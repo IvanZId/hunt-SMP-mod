@@ -3,7 +3,7 @@
   "textures": {
     "sculk": "minecraft:block/sculk",
     "glow": "minecraft:block/sea_lantern",
-    "handle": "minecraft:block:obsidian"
+    "handle": "minecraft:block/obsidian"
   },
   "elements": [
     {
