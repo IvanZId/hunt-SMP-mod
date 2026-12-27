@@ -50,10 +50,22 @@ public final class AbilityActivationService {
                 return InteractionResult.SUCCESS;
             }
 
-            AbilityExecutionResult result = BlindZoneAbility.execute(serverPlayer, COOLDOWNS);
-            sendBlindZoneFeedback(serverPlayer, result);
+            AbilityExecutionResult result = CallOfAbyssAbility.execute(serverPlayer, COOLDOWNS);
+            sendCallOfAbyssFeedback(serverPlayer, result);
             return InteractionResult.SUCCESS;
         });
+    }
+
+    private static void sendCallOfAbyssFeedback(ServerPlayer player, AbilityExecutionResult result) {
+        switch (result) {
+            case SUCCESS -> player.displayClientMessage(
+                    Component.translatable("message.hunt_smp_pvp.ability.call_of_abyss.success"),
+                    true
+            );
+            case ON_COOLDOWN -> sendCooldown(player, AbilityId.SCULK_CALL_OF_THE_ABYSS);
+            case NO_VALID_TARGETS -> { }
+            case NO_ENERGY, CHARGING, INVALID_STATE -> sendInvalidState(player);
+        }
     }
 
     private static void sendBlindZoneFeedback(ServerPlayer player, AbilityExecutionResult result) {
