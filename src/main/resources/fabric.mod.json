@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "hunt_smp_pvp",
+  "version": "${version}",
+  "name": "Hunt SMP PvP Mod",
+  "description": "Custom PvP weapons, abilities, TNT minecart mechanics and configurable balancing.",
+  "authors": ["Hunt SMP"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.huntsmp.pvp.HuntSmpPvpMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
