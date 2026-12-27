@@ -16,7 +16,9 @@ verified in a development client or dedicated server.
 - [x] Add first custom cuboid item model pass
 - [x] Apply +2 / +4 / +5 heart bonus for 1 / 2 / 3+ weapon types
 - [ ] Test moving, dropping, transferring, death and respawn in-game
-- [ ] Replace temporary vanilla block textures with dedicated weapon textures
+- [ ] Create dedicated pixel-art textures for both weapons
+- [ ] Refine 3D geometry, silhouette, UV layout and in-hand scale
+- [ ] Check model appearance in GUI, first person and third person
 
 ## Phase 3 — Ability framework
 - [ ] Server-side activation pipeline
@@ -33,8 +35,8 @@ verified in a development client or dedicated server.
 ## Phase 5 — Client presentation
 - [ ] Compact readable cooldown HUD
 - [x] Initial ability descriptions in item tooltips
-- [ ] Refine custom 3D models and textures
 - [ ] Vanilla-style particles and sounds
+- [ ] Polish weapon textures and model details
 
 ## Phase 6 — Release hardening
 - [ ] Dedicated-server test
