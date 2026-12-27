@@ -27,7 +27,9 @@ verified in a development client or dedicated server.
 - [x] Shift + right-click dispatch for Sound Resonance
 - [x] Track actual PvP health loss while carrying the Sculk Sword
 - [x] Cap resonance energy at 150 and configure gain per health point
-- [x] Sound Resonance damage formula and radial sonic attack
+- [x] Sound Resonance damage formula and directional sonic shot
+- [x] Timed charge, charge sound and smooth client-side camera zoom
+- [x] Server-side aim direction, first-hit targeting and block collision
 - [ ] Persist cooldown and energy through a full server restart
 - [ ] Add offhand weapon activation tracking
 - [ ] Implement Sculk Sword — Call of the Abyss

@@ -4,7 +4,8 @@ import dev.huntsmp.pvp.content.weapon.ModItems;
 import dev.huntsmp.pvp.gameplay.ability.AbilityId;
 import dev.huntsmp.pvp.gameplay.ability.cooldown.CooldownManager;
 import dev.huntsmp.pvp.gameplay.ability.sculk.BlindZoneAbility;
-import dev.huntsmp.pvp.gameplay.ability.sculk.SoundResonanceAbility;
+import dev.huntsmp.pvp.gameplay.ability.sculk.SonicChargeManager;
+import dev.huntsmp.pvp.network.SonicChargeNetworking;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,6 +23,9 @@ public final class AbilityActivationService {
     }
 
     public static void initialize() {
+        SonicChargeNetworking.initialize();
+        SonicChargeManager.initialize(COOLDOWNS);
+
         UseItemCallback.EVENT.register((player, level, hand) -> {
             if (hand != InteractionHand.MAIN_HAND) {
                 return InteractionResult.PASS;
@@ -46,8 +50,7 @@ public final class AbilityActivationService {
             }
 
             if (player.isCrouching()) {
-                AbilityExecutionResult result =
-                        SoundResonanceAbility.execute(serverPlayer, COOLDOWNS);
+                AbilityExecutionResult result = SonicChargeManager.begin(serverPlayer);
                 sendSoundResonanceFeedback(serverPlayer, result);
                 return InteractionResult.SUCCESS;
             }
@@ -69,10 +72,7 @@ public final class AbilityActivationService {
                     Component.translatable("message.hunt_smp_pvp.ability.blind_zone.no_targets"),
                     true
             );
-            case NO_ENERGY -> player.displayClientMessage(
-                    Component.translatable("message.hunt_smp_pvp.ability.sound_resonance.no_energy"),
-                    true
-            );
+            case NO_ENERGY, CHARGING -> sendInvalidState(player);
             case INVALID_STATE -> sendInvalidState(player);
         }
     }
@@ -82,6 +82,10 @@ public final class AbilityActivationService {
             AbilityExecutionResult result
     ) {
         switch (result) {
+            case CHARGING -> player.displayClientMessage(
+                    Component.translatable("message.hunt_smp_pvp.ability.sound_resonance.charging"),
+                    true
+            );
             case SUCCESS -> player.displayClientMessage(
                     Component.translatable("message.hunt_smp_pvp.ability.sound_resonance.success"),
                     true

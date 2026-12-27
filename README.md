@@ -7,12 +7,12 @@ A Fabric mod for Minecraft Java 1.21.11.
 The mod version is maintained in `gradle.properties` as `mod_version`.
 Every build produces a versioned JAR, for example:
 
-`hunt-smp-pvp-mod-0.3.0.jar`
+`hunt-smp-pvp-mod-0.3.1.jar`
 
 GitHub Actions names downloadable artifacts with both mod and Minecraft
 versions, for example:
 
-`hunt-smp-pvp-mod-0.3.0-mc1.21.11`
+`hunt-smp-pvp-mod-0.3.1-mc1.21.11`
 
 Use the highest mod version when choosing between test builds.
 
@@ -35,14 +35,18 @@ Use the highest mod version when choosing between test builds.
   - three or more weapon types: +5 hearts
 - Sculk Sword — Blind Zone: main-hand right-click; other players in 20 blocks
   receive Glowing and Darkness for 10 seconds; 50-second cooldown.
-- Sculk Sword — Sound Resonance: Shift + main-hand right-click; consumes stored
-  charge and hits other eligible players within 6 blocks and line of sight.
+- Sculk Sword — Sound Resonance: Shift + main-hand right-click starts a charge.
+  - Default charge time: 1.5 seconds. The client smoothly zooms in and plays
+    the Warden sonic charge sound while the server counts down.
+  - When the timer ends, the server fires a narrow sonic beam along the player's
+    current look direction. The first valid player or solid block stops it.
+  - Default range: 24 blocks. A miss still consumes the charge and starts the
+    10-second cooldown; switching away from the Sculk Sword cancels charging
+    without spending energy.
   - Charge is gained only while carrying the Sculk Sword and taking actual
-    health loss from another player.
-  - Each 1.0 health point actually lost adds 5 energy, up to 150.
+    health loss from another player: 5 energy per 1.0 health point, up to 150.
   - Damage formula: `2 + energy / 25` health points (2 health points = 1 heart).
-  - At 150 energy the wave deals 8 health points (4 hearts) before target armor.
-  - Default cooldown: 10 seconds. Charge is consumed when the ability activates.
+    At 150 energy the shot deals 8 health points (4 hearts) before target armor.
 
 ## Configuration
 
@@ -55,7 +59,9 @@ Sound Resonance settings:
 - `sculkResonanceMaxEnergy`: energy cap (default 150).
 - `sculkResonanceBaseDamage`: base damage (default 2.0).
 - `sculkResonanceDamagePerEnergy`: damage per energy (default 0.04).
-- `sculkResonanceRadius`: shockwave radius (default 6 blocks).
+- `sculkResonanceChargeDurationTicks`: charge duration (default 30 ticks / 1.5 seconds).
+- `sculkResonanceZoomFactor`: charged camera FOV multiplier (default 0.60).
+- `sculkResonanceRange`: directional shot range (default 24 blocks).
 - `sculkResonanceCooldownSeconds`: cooldown (default 10 seconds).
 
 The formula is calculated as `base damage + stored energy * damage per energy`.

@@ -24,12 +24,13 @@ dev.huntsmp.pvp/
 │   ├── combat/                     # damage, armor, status effects, target rules
 │   ├── health/                     # inventory-derived max-health passive
 │   └── minecart/                   # TNT minecart stacking and explosion rules
-├── network/                        # future client/server UI packets
+├── network/                        # small synchronization payloads
 ├── client/
 │   ├── hud/                        # compact cooldown HUD
 │   ├── model/                      # client model/render registration
+│   ├── zoom/                       # charge camera presentation
 │   └── tooltip/                    # ability descriptions
-└── util/                            # small shared helpers only
+└── mixin/client/                   # client-only renderer hooks
 ```
 
 Resources follow the same feature IDs:
@@ -37,6 +38,7 @@ Resources follow the same feature IDs:
 ```text
 src/main/resources/
 ├── fabric.mod.json
+├── hunt_smp_pvp.mixins.json
 └── assets/hunt_smp_pvp/
     ├── lang/
     ├── items/
@@ -79,7 +81,7 @@ is keyed by player UUID and ability ID; different abilities have independent
 cooldowns. Current in-memory cooldowns survive reconnects while the same server
 process runs, but do not yet persist through a full server restart.
 
-### Sculk resonance charge
+### Sculk resonance charge and shot
 
 Charge is awarded to the damaged player, not the attacker. The player must carry
 the Sculk Sword in the main inventory or offhand. The tracker snapshots health
@@ -88,11 +90,17 @@ hit. Only the actual decrease to the health bar counts: armor mitigation,
 shields and absorption that prevent health loss do not grant charge. Charge is
 capped at the configured maximum and is cleared on death or server shutdown.
 
-Sound Resonance uses Shift + main-hand right-click. It consumes all stored
-charge after valid targets and cooldown are checked. The default formula is
-`2 + energy / 25` health points. The default shockwave is a 6-block radial area,
-requires line of sight, excludes the caster, spectators and creative players,
-and respects the server's player-damage/team rules.
+Shift + main-hand right-click begins a server-timed charge. The server sends a
+small S2C state payload that starts the client's charge sound and smooth FOV
+zoom; the client cannot trigger or accelerate the shot. At the end of the timer,
+the server uses the player's current look vector and casts a narrow ray. The
+first eligible player hit receives damage; a solid block stops the ray. A miss
+still spends the stored energy and cooldown. Switching away from the Sculk Sword
+cancels the charge without spending energy.
+
+The default formula is `2 + energy / 25` health points. Charge lasts 30 ticks
+(1.5 seconds), the shot range is 24 blocks, and the camera FOV multiplier eases
+toward 0.60. Cooldown is 10 seconds.
 
 ### Passive health
 

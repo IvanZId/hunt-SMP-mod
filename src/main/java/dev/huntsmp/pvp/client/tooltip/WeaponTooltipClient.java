@@ -1,5 +1,6 @@
 package dev.huntsmp.pvp.client.tooltip;
 
+import dev.huntsmp.pvp.client.zoom.SonicChargeClient;
 import dev.huntsmp.pvp.content.weapon.ModItems;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
@@ -7,11 +8,13 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
 /**
- * Client-only tooltip presentation. This class contains no gameplay logic.
+ * Client-only tooltip and presentation initialization.
  */
 public final class WeaponTooltipClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        SonicChargeClient.initialize();
+
         ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
             if (stack.getItem() == ModItems.SCULK_SWORD) {
                 lines.add(Component.translatable("tooltip.hunt_smp_pvp.weapon.sculk_sword")
