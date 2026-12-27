@@ -155,7 +155,7 @@ public final class CallOfAbyssAbility {
         int durationTicks = Math.min(100, (int) Math.ceil(distance / PULL_SPEED) + 8);
         ACTIVE_PULLS.add(new ActivePull(
                 caster.getUUID(),
-                target.getUUID(),
+                target,
                 (ServerLevel) target.level(),
                 direction,
                 durationTicks,
@@ -173,18 +173,17 @@ public final class CallOfAbyssAbility {
         while (iterator.hasNext()) {
             ActivePull pull = iterator.next();
             ServerPlayer caster = server.getPlayerList().getPlayer(pull.ownerId);
-            Player target = pull.level.getPlayerByUUID(pull.targetId);
+            Player target = pull.target;
+            Player currentTarget = pull.level.getPlayerByUUID(pull.targetId);
+            if (currentTarget != null) {
+                target = currentTarget;
+            }
 
-            if (target == null || !target.isAlive() || target.isSpectator()
+            if (!target.isAlive() || target.isSpectator()
                     || target.level() != pull.level || caster == null || !caster.isAlive()
                     || caster.level() != pull.level || pull.ticksRemaining-- <= 0
                     || target.distanceTo(caster) <= 1.35) {
-                if (target != null) {
-                    target.setNoGravity(pull.wasNoGravity);
-                    target.setDeltaMovement(target.getDeltaMovement().scale(0.2));
-                    target.fallDistance = 0.0F;
-                    target.hurtMarked = true;
-                }
+                restoreTarget(pull, target);
                 iterator.remove();
                 continue;
             }
@@ -196,10 +195,7 @@ public final class CallOfAbyssAbility {
             Vec3 step = pull.direction.scale(PULL_SPEED);
             var nextBox = target.getBoundingBox().move(step);
             if (!pull.level.noCollision(target, nextBox)) {
-                target.setNoGravity(pull.wasNoGravity);
-                target.setDeltaMovement(Vec3.ZERO);
-                target.fallDistance = 0.0F;
-                target.hurtMarked = true;
+                restoreTarget(pull, target);
                 iterator.remove();
                 continue;
             }
@@ -215,6 +211,15 @@ public final class CallOfAbyssAbility {
                     1, 0.12, 0.18, 0.12, 0.005
             );
         }
+    }
+
+    private static void restoreTarget(ActivePull pull, Player target) {
+        // Keep the entity reference so gravity is restored even if the player
+        // disconnects or changes dimension before the next server tick.
+        target.setNoGravity(pull.wasNoGravity);
+        target.setDeltaMovement(target.getDeltaMovement().scale(0.2));
+        target.fallDistance = 0.0F;
+        target.hurtMarked = true;
     }
 
     private static void burst(ServerLevel level, Vec3 position) {
@@ -242,15 +247,17 @@ public final class CallOfAbyssAbility {
     private static final class ActivePull {
         private final UUID ownerId;
         private final UUID targetId;
+        private final Player target;
         private final ServerLevel level;
         private final Vec3 direction;
         private final boolean wasNoGravity;
         private int ticksRemaining;
 
-        private ActivePull(UUID ownerId, UUID targetId, ServerLevel level, Vec3 direction,
+        private ActivePull(UUID ownerId, Player target, ServerLevel level, Vec3 direction,
                            int ticksRemaining, boolean wasNoGravity) {
             this.ownerId = ownerId;
-            this.targetId = targetId;
+            this.target = target;
+            this.targetId = target.getUUID();
             this.level = level;
             this.direction = direction;
             this.ticksRemaining = ticksRemaining;
