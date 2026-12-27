@@ -11,10 +11,12 @@ verified in a development client or dedicated server.
 - [ ] Verify development client launch from IntelliJ
 
 ## Phase 2 — Items and passive health
-- [ ] Register Sculk Sword and Amethyst Dagger
-- [ ] Add unique item identities and basic tooltips
-- [ ] Apply +2 / +4 / +5 heart bonus for 1 / 2 / 3 weapon types
-- [ ] Test moving, dropping, transferring, death and respawn
+- [x] Register Sculk Sword and Amethyst Dagger
+- [x] Add localized names and ability tooltips
+- [x] Add first custom cuboid item model pass
+- [x] Apply +2 / +4 / +5 heart bonus for 1 / 2 / 3+ weapon types
+- [ ] Test moving, dropping, transferring, death and respawn in-game
+- [ ] Replace temporary vanilla block textures with dedicated weapon textures
 
 ## Phase 3 — Ability framework
 - [ ] Server-side activation pipeline
@@ -30,8 +32,8 @@ verified in a development client or dedicated server.
 
 ## Phase 5 — Client presentation
 - [ ] Compact readable cooldown HUD
-- [ ] Ability descriptions and activation instructions
-- [ ] Custom 3D models and textures
+- [x] Initial ability descriptions in item tooltips
+- [ ] Refine custom 3D models and textures
 - [ ] Vanilla-style particles and sounds
 
 ## Phase 6 — Release hardening
