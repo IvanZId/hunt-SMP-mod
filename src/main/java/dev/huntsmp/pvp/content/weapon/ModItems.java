@@ -21,13 +21,19 @@ public final class ModItems {
     public static final Item SCULK_SWORD = register(
             "sculk_sword",
             Item::new,
-            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.EPIC)
+                    .modelId(Identifier.fromNamespaceAndPath(HuntSmpPvpMod.MOD_ID, "sculk_sword"))
     );
 
     public static final Item AMETHYST_DAGGER = register(
             "amethyst_dagger",
             Item::new,
-            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.EPIC)
+                    .modelId(Identifier.fromNamespaceAndPath(HuntSmpPvpMod.MOD_ID, "amethyst_dagger"))
     );
 
     private ModItems() {
@@ -50,6 +56,6 @@ public final class ModItems {
             entries.accept(AMETHYST_DAGGER);
         });
 
-        HuntSmpPvpMod.LOGGER.info("Registered custom PvP weapons");
+        HuntSmpPvpMod.LOGGER.info("Registered custom PvP weapons with explicit item model IDs");
     }
 }
