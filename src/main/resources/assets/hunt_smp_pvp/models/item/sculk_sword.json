@@ -2,12 +2,12 @@
   "parent": "minecraft:item/handheld",
   "gui_light": "side",
   "textures": {
-    "sculk": "minecraft:block/sculk",
+    "sculk": "hunt_smp_pvp:item/sculk_blade",
     "glow": "minecraft:block/sea_lantern",
-    "core": "minecraft:block/prismarine_bricks",
-    "ancient": "minecraft:block/prismarine",
-    "obsidian": "minecraft:block/dark_prismarine",
-    "handle": "minecraft:block/polished_blackstone",
+    "core": "hunt_smp_pvp:item/sculk_core",
+    "ancient": "hunt_smp_pvp:item/sculk_guard",
+    "obsidian": "hunt_smp_pvp:item/sculk_guard",
+    "handle": "hunt_smp_pvp:item/sculk_grip",
     "particle": "minecraft:block/sculk"
   },
   "elements": [
