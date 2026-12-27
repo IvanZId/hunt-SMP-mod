@@ -47,10 +47,8 @@ public final class EchoLocationClient {
                     continue;
                 }
 
-                entity.setGlowingTag(true);
                 int remaining = entry.getValue() - 1;
                 if (remaining <= 0) {
-                    entity.setGlowingTag(false);
                     iterator.remove();
                 } else {
                     entry.setValue(remaining);
