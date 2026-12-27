@@ -5,6 +5,7 @@ import dev.huntsmp.pvp.gameplay.ability.AbilityId;
 import dev.huntsmp.pvp.gameplay.ability.activation.AbilityExecutionResult;
 import dev.huntsmp.pvp.gameplay.ability.cooldown.CooldownManager;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -78,7 +79,7 @@ public final class SoundResonanceAbility {
                 + energy * config.sculkResonanceDamagePerEnergy;
         damage = Math.max(0.0, Math.min(20.0, damage));
 
-        var world = caster.serverLevel();
+        ServerLevel world = (ServerLevel) caster.level();
         var damageSource = caster.damageSources().playerAttack(caster);
 
         world.playSound(
