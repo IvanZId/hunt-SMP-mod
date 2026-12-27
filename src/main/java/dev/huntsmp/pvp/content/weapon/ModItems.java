@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ToolMaterial;
 
 import java.util.function.Function;
 
@@ -22,6 +23,7 @@ public final class ModItems {
             "sculk_sword",
             Item::new,
             new Item.Properties()
+                    .sword(ToolMaterial.NETHERITE, 3.0F, -2.4F)
                     .stacksTo(1)
                     .rarity(Rarity.EPIC)
                     .modelId(Identifier.fromNamespaceAndPath(HuntSmpPvpMod.MOD_ID, "sculk_sword"))
