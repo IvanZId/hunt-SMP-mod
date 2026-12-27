@@ -178,8 +178,7 @@ public final class CallOfAbyssAbility {
             if (target == null || !target.isAlive() || target.isSpectator()
                     || target.level() != pull.level || caster == null || !caster.isAlive()
                     || caster.level() != pull.level || pull.ticksRemaining-- <= 0
-                    || target.distanceTo(caster) <= 1.35
-                    || target.horizontalCollision || target.verticalCollision) {
+                    || target.distanceTo(caster) <= 1.35) {
                 if (target != null) {
                     target.setNoGravity(pull.wasNoGravity);
                     target.setDeltaMovement(target.getDeltaMovement().scale(0.2));
@@ -190,9 +189,24 @@ public final class CallOfAbyssAbility {
                 continue;
             }
 
-            // Keep a constant direction and speed: the target travels along one straight line.
+            // Move the target directly along the captured line. Do not use the
+            // collision flags here: verticalCollision is normally true while standing
+            // on the ground and used to cancel the pull immediately.
             target.setNoGravity(true);
-            target.setDeltaMovement(pull.direction.scale(PULL_SPEED));
+            Vec3 step = pull.direction.scale(PULL_SPEED);
+            var nextBox = target.getBoundingBox().move(step);
+            if (!pull.level.noCollision(target, nextBox)) {
+                target.setNoGravity(pull.wasNoGravity);
+                target.setDeltaMovement(Vec3.ZERO);
+                target.fallDistance = 0.0F;
+                target.hurtMarked = true;
+                iterator.remove();
+                continue;
+            }
+
+            Vec3 nextPosition = target.position().add(step);
+            target.setPos(nextPosition.x, nextPosition.y, nextPosition.z);
+            target.setDeltaMovement(Vec3.ZERO);
             target.fallDistance = 0.0F;
             target.hurtMarked = true;
             pull.level.sendParticles(
