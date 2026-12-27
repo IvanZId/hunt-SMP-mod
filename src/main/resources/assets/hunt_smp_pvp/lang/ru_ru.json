@@ -4,9 +4,13 @@
   "tooltip.hunt_smp_pvp.weapon.sculk_sword": "Клинок, пропитанный энергией скалка.",
   "tooltip.hunt_smp_pvp.weapon.amethyst_dagger": "Кинжал, выкованный из аметистовых кристаллов.",
   "tooltip.hunt_smp_pvp.ability.blind_zone": "ПКМ — Слепая зона (перезарядка 50 сек.)",
-  "tooltip.hunt_smp_pvp.ability.sound_resonance": "Shift + ПКМ — Звуковой резонанс (10 сек.)",
-  "tooltip.hunt_smp_pvp.ability.call_of_abyss": "Вторая рука — Зов бездны (45 сек.)",
-  "tooltip.hunt_smp_pvp.ability.corrosion": "ПКМ — Коррозия (перезарядка 120 сек.)",
-  "tooltip.hunt_smp_pvp.ability.amethyst_hail": "Shift + ПКМ — Аметистовый град (80 сек.)",
-  "tooltip.hunt_smp_pvp.ability.crystal_rift": "Вторая рука — Кристальный разлом (90 сек.)"
+  "tooltip.hunt_smp_pvp.ability.sound_resonance": "Скоро: Shift + ПКМ — Звуковой резонанс",
+  "tooltip.hunt_smp_pvp.ability.call_of_abyss": "Скоро: Вторая рука — Зов бездны",
+  "tooltip.hunt_smp_pvp.ability.corrosion": "Скоро: ПКМ — Коррозия",
+  "tooltip.hunt_smp_pvp.ability.amethyst_hail": "Скоро: Shift + ПКМ — Аметистовый град",
+  "tooltip.hunt_smp_pvp.ability.crystal_rift": "Скоро: Вторая рука — Кристальный разлом",
+  "message.hunt_smp_pvp.ability.blind_zone.success": "Слепая зона активирована",
+  "message.hunt_smp_pvp.ability.blind_zone.no_targets": "Нет игроков в радиусе действия",
+  "message.hunt_smp_pvp.ability.cooldown": "Перезарядка: %s сек.",
+  "message.hunt_smp_pvp.ability.invalid_state": "Нельзя активировать способность сейчас"
 }
