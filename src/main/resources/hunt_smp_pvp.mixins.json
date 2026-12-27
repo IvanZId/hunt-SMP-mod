@@ -4,7 +4,8 @@
   "package": "dev.huntsmp.pvp.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "client.GameRendererMixin"
+    "client.GameRendererMixin",
+    "client.DropKeyAbilityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
