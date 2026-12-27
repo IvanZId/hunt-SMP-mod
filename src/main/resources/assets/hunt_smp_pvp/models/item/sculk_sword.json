@@ -1,69 +1,83 @@
 {
   "parent": "minecraft:item/handheld",
+  "gui_light": "side",
   "textures": {
     "sculk": "minecraft:block/sculk",
     "glow": "minecraft:block/sea_lantern",
-    "handle": "minecraft:block/obsidian"
+    "handle": "minecraft:block/obsidian",
+    "particle": "minecraft:block/sculk"
   },
   "elements": [
     {
-      "from": [6, 6, 6],
-      "to": [10, 14, 10],
+      "from": [6, 8, 5],
+      "to": [10, 14, 11],
       "faces": {
-        "north": {"texture": "#sculk"},
-        "south": {"texture": "#sculk"},
-        "east": {"texture": "#sculk"},
-        "west": {"texture": "#sculk"},
-        "up": {"texture": "#sculk"},
-        "down": {"texture": "#sculk"}
+        "north": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#sculk"}
+      }
+    },
+    {
+      "from": [5, 6, 6],
+      "to": [11, 9, 10],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#sculk"}
       }
     },
     {
       "from": [7, 13, 6],
       "to": [9, 16, 10],
       "faces": {
-        "north": {"texture": "#glow"},
-        "south": {"texture": "#glow"},
-        "east": {"texture": "#sculk"},
-        "west": {"texture": "#sculk"},
-        "up": {"texture": "#glow"},
-        "down": {"texture": "#sculk"}
+        "north": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#sculk"}
       }
     },
     {
-      "from": [3, 5, 6],
-      "to": [13, 7, 10],
+      "from": [3, 5, 5],
+      "to": [13, 7, 11],
       "faces": {
-        "north": {"texture": "#glow"},
-        "south": {"texture": "#glow"},
-        "east": {"texture": "#sculk"},
-        "west": {"texture": "#sculk"},
-        "up": {"texture": "#sculk"},
-        "down": {"texture": "#sculk"}
+        "north": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#sculk"}
       }
     },
     {
       "from": [7, 1, 7],
       "to": [9, 5, 9],
       "faces": {
-        "north": {"texture": "#handle"},
-        "south": {"texture": "#handle"},
-        "east": {"texture": "#handle"},
-        "west": {"texture": "#handle"},
-        "up": {"texture": "#handle"},
-        "down": {"texture": "#handle"}
+        "north": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#handle"}
       }
     },
     {
       "from": [6, 0, 6],
       "to": [10, 2, 10],
       "faces": {
-        "north": {"texture": "#sculk"},
-        "south": {"texture": "#sculk"},
-        "east": {"texture": "#sculk"},
-        "west": {"texture": "#sculk"},
-        "up": {"texture": "#glow"},
-        "down": {"texture": "#sculk"}
+        "north": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#sculk"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#glow"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#sculk"}
       }
     }
   ]

@@ -1,69 +1,83 @@
 {
   "parent": "minecraft:item/handheld",
+  "gui_light": "side",
   "textures": {
     "crystal": "minecraft:block/amethyst_block",
     "budding": "minecraft:block/budding_amethyst",
-    "handle": "minecraft:block/obsidian"
+    "handle": "minecraft:block/obsidian",
+    "particle": "minecraft:block/amethyst_block"
   },
   "elements": [
     {
-      "from": [6, 6, 6],
-      "to": [10, 13, 10],
+      "from": [6, 8, 5],
+      "to": [10, 14, 11],
       "faces": {
-        "north": {"texture": "#crystal"},
-        "south": {"texture": "#crystal"},
-        "east": {"texture": "#crystal"},
-        "west": {"texture": "#crystal"},
-        "up": {"texture": "#budding"},
-        "down": {"texture": "#crystal"}
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
       }
     },
     {
-      "from": [7, 12, 6],
+      "from": [5, 6, 6],
+      "to": [11, 9, 10],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
+      }
+    },
+    {
+      "from": [7, 13, 6],
       "to": [9, 16, 10],
       "faces": {
-        "north": {"texture": "#budding"},
-        "south": {"texture": "#budding"},
-        "east": {"texture": "#crystal"},
-        "west": {"texture": "#crystal"},
-        "up": {"texture": "#budding"},
-        "down": {"texture": "#crystal"}
+        "north": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
       }
     },
     {
-      "from": [4, 5, 6],
-      "to": [12, 7, 10],
+      "from": [4, 5, 5],
+      "to": [12, 7, 11],
       "faces": {
-        "north": {"texture": "#handle"},
-        "south": {"texture": "#handle"},
-        "east": {"texture": "#crystal"},
-        "west": {"texture": "#crystal"},
-        "up": {"texture": "#budding"},
-        "down": {"texture": "#handle"}
+        "north": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#handle"}
       }
     },
     {
       "from": [7, 2, 7],
       "to": [9, 5, 9],
       "faces": {
-        "north": {"texture": "#handle"},
-        "south": {"texture": "#handle"},
-        "east": {"texture": "#handle"},
-        "west": {"texture": "#handle"},
-        "up": {"texture": "#handle"},
-        "down": {"texture": "#handle"}
+        "north": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#handle"}
       }
     },
     {
       "from": [6, 1, 6],
       "to": [10, 3, 10],
       "faces": {
-        "north": {"texture": "#crystal"},
-        "south": {"texture": "#crystal"},
-        "east": {"texture": "#crystal"},
-        "west": {"texture": "#crystal"},
-        "up": {"texture": "#budding"},
-        "down": {"texture": "#crystal"}
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#budding"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
       }
     }
   ]
