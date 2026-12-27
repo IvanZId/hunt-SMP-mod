@@ -35,6 +35,11 @@ public final class SoundResonanceAbility {
         }
 
         var config = ConfigManager.get();
+        long now = System.currentTimeMillis();
+        if (cooldowns.remainingMillis(caster.getUUID(), AbilityId.SCULK_RESONANCE, now) > 0L) {
+            return AbilityExecutionResult.ON_COOLDOWN;
+        }
+
         double storedEnergy = ResonanceEnergyManager.get(caster.getUUID());
         if (storedEnergy <= 0.0) {
             return AbilityExecutionResult.NO_ENERGY;
@@ -63,7 +68,6 @@ public final class SoundResonanceAbility {
             return AbilityExecutionResult.NO_VALID_TARGETS;
         }
 
-        long now = System.currentTimeMillis();
         long cooldownMillis = Math.max(0L, config.sculkResonanceCooldownSeconds) * 1000L;
         if (!cooldowns.tryStart(caster.getUUID(), AbilityId.SCULK_RESONANCE, now, cooldownMillis)) {
             return AbilityExecutionResult.ON_COOLDOWN;
