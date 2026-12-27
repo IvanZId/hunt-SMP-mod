@@ -7,12 +7,12 @@ A Fabric mod for Minecraft Java 1.21.11.
 The mod version is maintained in `gradle.properties` as `mod_version`.
 Every build produces a versioned JAR, for example:
 
-`hunt-smp-pvp-mod-0.3.4.jar`
+`hunt-smp-pvp-mod-0.3.5.jar`
 
 GitHub Actions names downloadable artifacts with both mod and Minecraft
 versions, for example:
 
-`hunt-smp-pvp-mod-0.3.4-mc1.21.11`
+`hunt-smp-pvp-mod-0.3.5-mc1.21.11`
 
 Use the highest mod version when choosing between test builds.
 
@@ -53,7 +53,11 @@ Use the highest mod version when choosing between test builds.
   sculk projectile in the look direction. The projectile travels up to 16
   blocks, stops at solid blocks, and pulls the first player it touches along
   a straight line toward the caster; cooldown 45 seconds. It can be fired
-  without nearby targets.
+  without nearby targets. Gravity is restored after every pull termination.
+- Sculk Sword — Echo Location: while holding the sword, hold Shift for four
+  seconds (not while right-clicking). Players within 32 blocks are outlined
+  red for five seconds on the owner's client only; other players do not see
+  the outlines. Releasing Shift cancels the charge.
 
 ## Configuration
 
@@ -75,7 +79,7 @@ The formula is calculated as `base damage + stored energy * damage per energy`.
 The defaults are equivalent to `2 + energy / 25`.
 
 Amethyst Dagger abilities and TNT minecart mechanics are still under development.
-The new ability input and pull behavior still require in-game multiplayer verification.
+The new ability input, Echo Location client-only outlines, and pull behavior still require in-game multiplayer verification.
 
 See:
 - [Architecture](docs/ARCHITECTURE.md)

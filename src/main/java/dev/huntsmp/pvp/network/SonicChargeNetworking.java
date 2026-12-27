@@ -4,6 +4,7 @@ import dev.huntsmp.pvp.gameplay.ability.activation.AbilityExecutionResult;
 import dev.huntsmp.pvp.gameplay.ability.cooldown.CooldownManager;
 import dev.huntsmp.pvp.gameplay.ability.sculk.CallOfAbyssAbility;
 import dev.huntsmp.pvp.gameplay.ability.sculk.BlindZoneAbility;
+import dev.huntsmp.pvp.gameplay.ability.sculk.EchoLocationAbility;
 import dev.huntsmp.pvp.content.weapon.ModItems;
 import dev.huntsmp.pvp.gameplay.ability.AbilityId;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -21,6 +22,10 @@ public final class SonicChargeNetworking {
                 SonicChargeStatePayload.TYPE,
                 SonicChargeStatePayload.STREAM_CODEC
         );
+        PayloadTypeRegistry.playS2C().register(
+                EchoLocationRevealPayload.TYPE,
+                EchoLocationRevealPayload.STREAM_CODEC
+        );
         PayloadTypeRegistry.playC2S().register(
                 CallOfAbyssPayload.TYPE,
                 CallOfAbyssPayload.STREAM_CODEC
@@ -28,6 +33,16 @@ public final class SonicChargeNetworking {
         PayloadTypeRegistry.playC2S().register(
                 BlindZonePayload.TYPE,
                 BlindZonePayload.STREAM_CODEC
+        );
+        PayloadTypeRegistry.playC2S().register(
+                EchoLocationChargePayload.TYPE,
+                EchoLocationChargePayload.STREAM_CODEC
+        );
+
+        ServerPlayNetworking.registerGlobalReceiver(
+                EchoLocationChargePayload.TYPE,
+                (payload, context) -> context.server().execute(() ->
+                        EchoLocationAbility.setCharging(context.player(), payload.charging()))
         );
 
         ServerPlayNetworking.registerGlobalReceiver(
