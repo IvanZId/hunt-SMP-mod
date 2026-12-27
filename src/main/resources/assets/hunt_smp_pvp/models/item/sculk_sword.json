@@ -4,10 +4,10 @@
   "textures": {
     "sculk": "minecraft:block/sculk",
     "glow": "minecraft:block/sea_lantern",
-    "core": "minecraft:block/amethyst_block",
-    "ancient": "minecraft:block/ancient_debris",
-    "obsidian": "minecraft:block:crying_obsidian",
-    "handle": "minecraft:block:netherite_block",
+    "core": "minecraft:block/prismarine_bricks",
+    "ancient": "minecraft:block/prismarine",
+    "obsidian": "minecraft:block/dark_prismarine",
+    "handle": "minecraft:block/polished_blackstone",
     "particle": "minecraft:block/sculk"
   },
   "elements": [
